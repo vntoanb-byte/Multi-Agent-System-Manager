@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "dashboard_director",
+      "name": "Giám đốc AI",
+      "role": "director",
+      "tools": [],
+      "x": 520,
+      "y": 90,
+      "parent_id": null,
+      "llm_model": "gpt-4o",
+      "temperature": 0.4,
+      "system_prompt": "Chịu trách nhiệm cao nhất cho mục tiêu: Viết một ứng dụng máy tính đơn giản có thể cộng trừ nhân chia."
+    },
+    {
+      "id": "dashboard_manager",
+      "name": "Quản lý AI (Manager)",
+      "role": "manager",
+      "tools": [],
+      "x": 520,
+      "y": 240,
+      "parent_id": "dashboard_director",
+      "llm_model": "gemini-2.5-pro",
+      "temperature": 0.5,
+      "system_prompt": "Phân rã mục tiêu thành task cụ thể và điều phối đội ngũ Researcher/Coder bên dưới."
+    },
+    {
+      "id": "dashboard_task_1",
+      "name": "Researcher #1",
+      "role": "researcher",
+      "tools": [],
+      "x": 330.0,
+      "y": 390,
+      "parent_id": "dashboard_manager",
+      "llm_model": "gemini-2.5-flash",
+      "temperature": 0.6,
+      "system_prompt": "Nghiên cứu và chốt các yêu cầu chi tiết cho một ứng dụng máy tính đơn giản chạy trên console, hỗ trợ các phép cộng, trừ, nhân, chia. Cần xác định rõ:\n1.  **Phạm vi tính năng**: Chỉ hỗ trợ 4 phép toán cơ bản: cộng (+), trừ (-), nhân (*), chia (/).\n2.  **Giao diện người dùng**: Ứng dụng phải hoạt động trên console (dòng lệnh). Không yêu cầu giao diện đồ họa (GUI).\n3.  **Luồng tương tác**: Ứng dụng sẽ yêu cầu người dùng nhập lần lượt: số thứ nhất, phép toán (ký tự), và số thứ hai. Sau khi tính toán, ứng dụng sẽ hiển thị kết quả và sau đó hỏi người dùng có muốn thực hiện phép tính khác không (ví dụ: 'y/n'). Nếu người dùng không nhập 'y' (không phân biệt hoa thường), ứng dụng sẽ thoát.\n4.  **Định dạng Input**: Người dùng nhập số dưới dạng chuỗi (có thể là số nguyên hoặc số thực). Phép toán được nhập dưới dạng ký tự '+', '-', '*', '/'.\n5.  **Định dạng Output**: Kết quả của phép tính phải được hiển thị rõ ràng, ví dụ: 'Kết quả: 5.0'.\n6.  **Xử lý lỗi và các trường hợp đặc biệt (Edge Cases)**:\n    *   **Chia cho 0**: Khi người dùng cố gắng chia cho 0, ứng dụng phải hiển thị một thông báo lỗi cụ thể (ví dụ: 'Lỗi: Không thể chia cho 0.').\n    *   **Input không hợp lệ (số)**: Nếu người dùng nhập một chuỗi không phải là số khi được yêu cầu nhập số, ứng dụng phải hiển thị thông báo lỗi và yêu cầu nhập lại giá trị đó cho đến khi hợp lệ (ví dụ: 'Lỗi: Đầu vào không phải là số hợp lệ. Vui lòng nhập lại.').\n    *   **Input không hợp lệ (phép toán)**: Nếu người dùng nhập một ký tự không phải là '+', '-', '*', '/' cho phép toán, ứng dụng phải hiển thị thông báo lỗi và yêu cầu nhập lại (ví dụ: 'Lỗi: Phép toán không hợp lệ. Vui lòng chọn +, -, *, hoặc /.').\n7.  **Công nghệ**: Chỉ sử dụng Python tiêu chuẩn, không sử dụng thư viện bên ngoài cho UI."
+    },
+    {
+      "id": "dashboard_task_2",
+      "name": "Coder #2 (calculator_operations.py)",
+      "role": "coder",
+      "tools": [],
+      "x": 520.0,
+      "y": 390,
+      "parent_id": "dashboard_manager",
+      "llm_model": "gpt-4o-mini",
+      "temperature": 0.3,
+      "system_prompt": "Viết code Python cho file `calculator_operations.py`. File này sẽ chứa các hàm thực hiện các phép toán số học cơ bản (cộng, trừ, nhân, chia).\n\n**Trách nhiệm của file**: Cung cấp các hàm tính toán lõi, độc lập với logic xử lý input/output của người dùng.\n\n**Các hàm cần có**:\n1.  `add(num1: float, num2: float) -> float`:\n    *   **Mô tả**: Trả về tổng của hai số.\n    *   **Tham số**: `num1` (float), `num2` (float).\n    *   **Giá trị trả về**: `float` (tổng của `num1` và `num2`).\n2.  `subtract(num1: float, num2: float) -> float`:\n    *   **Mô tả**: Trả về hiệu của hai số.\n    *   **Tham số**: `num1` (float), `num2` (float).\n    *   **Giá trị trả về**: `float` (hiệu của `num1` và `num2`).\n3.  `multiply(num1: float, num2: float) -> float`:\n    *   **Mô tả**: Trả về tích của hai số.\n    *   **Tham số**: `num1` (float), `num2` (float).\n    *   **Giá trị trả về**: `float` (tích của `num1` và `num2`).\n4.  `divide(num1: float, num2: float) -> float`:\n    *   **Mô tả**: Trả về thương của hai số.\n    *   **Tham số**: `num1` (float), `num2` (float).\n    *   **Giá trị trả về**: `float` (thương của `num1` và `num2`).\n\n**Xử lý lỗi/Edge Case**:\n*   Hàm `divide` phải kiểm tra `num2`. Nếu `num2` là 0, hàm này phải raise một `ZeroDivisionError` với thông báo lỗi cụ thể 'Không thể chia cho 0.'.\n*   Các hàm khác không cần xử lý lỗi input (ví dụ: non-numeric input) vì giả định rằng các tham số truyền vào đã được validate là số hợp lệ."
+    },
+    {
+      "id": "dashboard_task_3",
+      "name": "Coder #3 (main_calculator.py)",
+      "role": "coder",
+      "tools": [],
+      "x": 710.0,
+      "y": 390,
+      "parent_id": "dashboard_manager",
+      "llm_model": "gpt-4o-mini",
+      "temperature": 0.3,
+      "system_prompt": "Viết code Python cho file `main_calculator.py`. File này sẽ là điểm khởi chạy của ứng dụng, xử lý tương tác với người dùng, gọi các hàm tính toán từ `calculator_operations.py`, và quản lý lỗi.\n\n**Trách nhiệm của file**: Điều khiển luồng chính của ứng dụng máy tính console, bao gồm việc nhận đầu vào từ người dùng, gọi các phép toán, hiển thị kết quả hoặc thông báo lỗi, và quản lý vòng lặp ứng dụng.\n\n**Cấu trúc chính**:\n*   Sử dụng một vòng lặp `while` chính để cho phép người dùng thực hiện nhiều phép tính cho đến khi họ chọn thoát.\n\n**Luồng tương tác người dùng**:\n1.  Hiển thị lời nhắc yêu cầu người dùng nhập số thứ nhất. Phải đảm bảo input là số hợp lệ (có thể là float hoặc int). Nếu không, nhắc lại cho đến khi hợp lệ.\n2.  Hiển thị lời nhắc yêu cầu người dùng nhập phép toán (+, -, *, /). Phải đảm bảo input là một trong các phép toán được hỗ trợ. Nếu không, nhắc lại cho đến khi hợp lệ.\n3.  Hiển thị lời nhắc yêu cầu người dùng nhập số thứ hai. Phải đảm bảo input là số hợp lệ. Nếu không, nhắc lại cho đến khi hợp lệ.\n4.  Sau khi có đủ 3 giá trị hợp lệ, gọi hàm toán học thích hợp từ `calculator_operations.py`.\n5.  Hiển thị kết quả của phép tính hoặc thông báo lỗi nếu có.\n6.  Sau mỗi phép tính, hỏi người dùng có muốn tiếp tục ('y/n') hay không. Nếu người dùng nhập 'n' (hoặc bất kỳ ký tự nào khác 'y', không phân biệt hoa thường), thoát ứng dụng.\n\n**Xử lý lỗi và Edge Cases**:\n*   **Validation Input số**: Khi yêu cầu nhập số thứ nhất và số thứ hai, sử dụng một vòng lặp `while` và `try-except` để chuyển đổi input thành `float`. Nếu `ValueError` xảy ra (input không phải là số), in ra thông báo lỗi \"Lỗi: Đầu vào không phải là số hợp lệ. Vui lòng nhập lại.\" và yêu cầu nhập lại cho đến khi nhận được một số hợp lệ.\n*   **Validation Input phép toán**: Khi yêu cầu nhập phép toán, sử dụng một vòng lặp `while` để kiểm tra xem phép toán nhập vào có phải là một trong các ký tự '+', '-', '*', '/' hay không. Nếu không hợp lệ, in ra thông báo lỗi \"Lỗi: Phép toán không hợp lệ. Vui lòng chọn +, -, *, hoặc /.\" và yêu cầu nhập lại.\n*   **Bắt lỗi chia cho 0**: Sử dụng khối `try-except ZeroDivisionError` xung quanh lời gọi hàm `divide` từ `calculator_operations.py` để bắt lỗi khi chia cho 0. Khi lỗi này xảy ra, in ra thông báo lỗi đã được raise từ hàm `divide` (ví dụ: 'Lỗi: Không thể chia cho 0.').\n\n**Imports**: File này phải import các hàm `add`, `subtract`, `multiply`, `divide` từ `calculator_operations.py`."
+    }
+  ],
+  "connections": [
+    [
+      "dashboard_director",
+      "dashboard_manager"
+    ],
+    [
+      "dashboard_manager",
+      "dashboard_task_1"
+    ],
+    [
+      "dashboard_manager",
+      "dashboard_task_2"
+    ],
+    [
+      "dashboard_manager",
+      "dashboard_task_3"
+    ]
+  ],
+  "meta": {
+    "source": "dashboard",
+    "goal": "Viết một ứng dụng máy tính đơn giản có thể cộng trừ nhân chia.",
+    "created_at": 1784797431.001948
+  }
+}
